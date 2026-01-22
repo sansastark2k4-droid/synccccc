@@ -1,0 +1,38 @@
+apiVersion: skaffold/v3
+kind: Config
+metadata:
+  name: flamai-lipsync-fintune
+
+
+# Define a base Helm release as an anchor
+deploy:
+  helm:
+    releases:
+      - &baseRelease
+        name: flamai-lipsync-fintune
+        remoteChart: oci://asia-south1-docker.pkg.dev/prj-c-cloudbuild-lk57/helm-base/backend-chart
+        version: 0.2.1
+        valuesFiles:
+          - values/dev.yaml
+        namespace: instant
+        setValues:
+          deployments.flamai-lipsync-fintune.containers[0].image.repository: imageurl
+          deployments.flamai-lipsync-fintune.containers[0].image.tag: latest
+
+profiles:
+  - name: dev
+    deploy:
+      helm:
+        releases:
+          - <<: *baseRelease
+            valuesFiles:
+              - values/dev.yaml
+            wait: true
+
+  - name: prod
+    deploy:
+      helm:
+        releases:
+          - <<: *baseRelease
+            valuesFiles:
+              - values/prod.yaml

@@ -1,0 +1,70 @@
+# Core FastAPI dependencies
+fastapi>=0.116.1
+uvicorn>=0.35.0
+pydantic>=2.0.0
+pydantic-settings>=2.11.0
+python-multipart>=0.0.6
+python-dotenv>=1.0.0
+
+# Authentication & Security
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+
+# HTTP & Logging
+httpx>=0.9.0
+structlog>=23.0.0
+
+# Deep Learning - PyTorch (CUDA 12.4 for TorchCodec compatibility)
+# Compatible versions per: https://github.com/pytorch/torchcodec#installing-torchcodec
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0
+torchvision==0.23.0
+torchaudio==2.8.0
+torchcodec==0.7.0
+
+# Deep Learning - TensorFlow
+tensorflow==2.20.0
+
+# Computer Vision & Image Processing
+opencv-python
+Pillow>=11.0.0
+timm
+torchlm
+
+# Audio Processing
+whisper
+librosa
+soundfile
+pydub
+python-speech-features
+resampy
+
+# Scientific Computing
+numpy
+scipy==1.13.1
+pandas
+
+# Video Processing
+moviepy
+
+# Model Conversion & Inference
+tf2onnx
+
+# Google Cloud
+google-cloud-storage>=3.4.0
+google-cloud-container>=2.59.0
+google-auth>=2.40.3
+
+# Utilities
+psutil>=7.1.0
+pyyaml>=6.0.0
+tqdm
+
+# Background Removal
+transparent-background
+
+# Perceptual Loss
+lpips
+
+# Messaging
+nats-py

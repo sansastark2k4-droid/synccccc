@@ -1,0 +1,47 @@
+--- original_lipsync_pipeline_optimized_current_yash.py	2026-01-21 13:55:46.000000000 +0000
++++ lipsync_pipeline_optimized_current_yash.py	2026-01-21 13:45:10.000000000 +0000
+@@ -204,7 +204,7 @@
+             
+         return input_video_path
+ 
+-    def _train_model(self, json_path: str, ft_epochs: int, initial_batch_size=10):
++    def _train_model(self, json_path: str, ft_epochs: int, initial_batch_size=7):
+         """Train model using isolated subprocesses with retry logic."""
+         logger.debug(f"TRAIN_001: Starting model training - json_path={json_path}")
+ 
+@@ -225,7 +225,7 @@
+         os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+ 
+         # Retry loop for batch sizes
+-        for current_batch_size in range(initial_batch_size, 6, -1):
++        for current_batch_size in range(initial_batch_size, 0, -1):
+             iterations = 1600 - (130 * current_batch_size)
+             logger.info(f"TRAIN_LOOP: Spawning training process. Batch Size: {current_batch_size}")
+ 
+@@ -313,14 +313,14 @@
+             crop_face_according_openfaceLM_parallel(
+                 openface_landmark_dir=le_csv_path_dir,
+                 video_frame_dir=video_frame_dir, 
+-                res_crop_face_dir=crop_face_dir, clip_length=9,
++                res_crop_face_dir=crop_face_dir, clip_length=16,
+                 max_video_workers=4, max_clip_workers=2, max_frame_workers=4, progress_callback=None
+             )
+         except Exception as e:
+             raise RuntimeError(f"Failed to crop faces: {str(e)}")
+ 
+-        # 6. Copy Augmentation Data
+-        augmentation_set = 'augmentation_set_small'
++        # 6. Copy Augmentation Data (use 16-frame version for TREPA)
++        augmentation_set = 'augmentation_set_small_16f'
+         try:
+             self._run_command(f"cp -r ./asserts/{augmentation_set}/split_video_25fps_crop_face/* {crop_face_dir}")
+             self._run_command(f"cp -r ./asserts/{augmentation_set}/split_video_25fps_deepspeech/* {deepspeech_dir}")
+@@ -331,7 +331,7 @@
+         json_path = f'./asserts/training_data/jsons_ds/training_json_{self.project_id}.json'
+         os.makedirs('./asserts/training_data/jsons_ds', exist_ok=True)
+         try:
+-            generate_training_json(crop_face_dir=crop_face_dir, deep_speech_dir=deepspeech_dir, clip_length=9, res_json_path=json_path)
++            generate_training_json(crop_face_dir=crop_face_dir, deep_speech_dir=deepspeech_dir, clip_length=16, res_json_path=json_path)
+         except Exception as e:
+              raise RuntimeError(f"Failed to generate training JSON: {str(e)}")
+ 
